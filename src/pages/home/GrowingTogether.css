@@ -1,0 +1,53 @@
+.gt-pick { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 44px; }
+.gt-pick button {
+  font: 500 14px var(--font-sans);
+  min-height: 44px;
+  padding: 0 20px;
+  border-radius: 4px;
+  border: 1px solid var(--ink-green);
+  background: transparent;
+  color: var(--ink-green);
+  cursor: pointer;
+}
+.gt-pick button[aria-pressed='true'] { background: var(--ink-green); color: var(--sage-200); }
+.gt-pick button:focus-visible { outline: 2px solid var(--ochre-gold); outline-offset: 2px; }
+.gt-intro { margin: 20px 0 36px; max-width: 620px; font-size: 15px; line-height: 1.75; color: var(--text-body); }
+.gt-path { font-size: 15px; line-height: 1.6; color: var(--text-heading); }
+.gt-path ol { list-style: none; margin: 0; padding: 0; }
+.gt-heads, .gt-path li { display: grid; grid-template-columns: minmax(0, 1fr) 148px minmax(0, 1fr); column-gap: 20px; }
+.gt-heads { font: 500 18px var(--font-display); color: var(--ink-green); margin-bottom: 8px; }
+.gt-heads span:last-child { grid-column: 3; }
+.gt-heads span:first-child, .gt-them { text-align: right; }
+.gt-path li { position: relative; padding: 18px 0; }
+.gt-path li::before { content: ''; position: absolute; left: 50%; top: 0; bottom: 0; border-left: 1.5px dashed var(--ochre-gold); }
+.gt-them { grid-column: 1; grid-row: 1; }
+.gt-us { grid-column: 3; grid-row: 1; }
+.gt-mid {
+  grid-column: 2; grid-row: 1; align-self: center; position: relative; padding: 8px 0;
+  background: var(--bone-warm); text-align: center; display: grid; font-size: 13px; color: var(--text-body);
+}
+.gt-mid h3 { font: 500 17px/1.3 var(--font-display); color: var(--text-heading); margin: 0; }
+.gt-status { color: var(--clay-red); font-weight: 500; }
+.gt-bar { height: 22px; border-radius: 3px; margin-bottom: 10px; transform: scaleX(0); transition: transform 700ms cubic-bezier(0.2, 0.7, 0.2, 1); transition-delay: calc(var(--i) * 110ms); }
+.gt-seen .gt-bar { transform: none; animation: gt-grow 700ms cubic-bezier(0.2, 0.7, 0.2, 1) calc(var(--i) * 110ms) backwards; transition: none; }
+@keyframes gt-grow { from { transform: scaleX(0); } }
+.gt-them .gt-bar { --c: var(--ochre-gold); margin-left: auto; transform-origin: right; background: var(--c); }
+.gt-us .gt-bar { --c: var(--ink-green); transform-origin: left; background: var(--c); }
+.gt-planned .gt-bar { background: repeating-linear-gradient(135deg, var(--c) 0 3px, transparent 3px 8px); border: 1px solid var(--c); }
+.gt-next {
+  grid-column: 1 / -1; justify-self: center; position: relative; margin: 16px 0 0; padding: 7px 18px;
+  background: var(--bone); border: 1px solid var(--border-default); border-radius: 4px; font-size: 14px; color: var(--text-body); text-align: center;
+}
+.gt-note { margin: 32px 0 0; max-width: 760px; font-size: 14px; line-height: 1.7; color: var(--text-body); }
+.gt-only-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+@media (max-width: 640px) {
+  .gt-heads, .gt-path li { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 10px 16px; }
+  .gt-heads span:last-child { grid-column: 2; }
+  .gt-mid { grid-column: 1 / -1; }
+  .gt-them, .gt-us { grid-row: 2; background: var(--bone-warm); position: relative; font-size: 14px; }
+  .gt-us { grid-column: 2; }
+  .gt-next { margin-top: 4px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .gt-bar, .gt-seen .gt-bar { transform: none; animation: none; transition: none; }
+}

@@ -5,7 +5,7 @@ The public website for Nomad Group: four pages built from the Claude Design hand
 
 | Page | Address | Code | Words |
 |---|---|---|---|
-| Nomad App & Advisory (home, with the enquiry form) | `/` | `src/pages/HomePage.jsx` | `src/content/landing.js` |
+| Nomad App & Advisory (home, with the enquiry form) | `/` | `src/pages/HomePage.jsx` | `src/content/landing.js`, `src/content/journeys.js` (Growing together) |
 | Our Vision | `/vision/` | `src/pages/VisionPage.jsx` | `src/content/vision.js` |
 | Nomad Fund | `/fund/` | `src/pages/FundPage.jsx` | `src/content/fund.js` |
 | Credit (coming soon, waitlist) | `/credit/` | `src/pages/CreditPage.jsx` | `src/content/credit.js` |
