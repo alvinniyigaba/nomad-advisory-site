@@ -9,6 +9,7 @@ import { advisory, app, contact, hero, pageNote } from '../content/landing';
 import PageShell from '../site/PageShell';
 import { gutter, ROMAN, scrollToSection, twoDigits, upperLabel, wrap } from '../site/layout';
 import { AnchorBand } from '../site/ui';
+import GrowingTogether from './home/GrowingTogether';
 import { AccountsScreen, AllocationScreen, GoalsScreen, OverviewScreen, PhoneFrame } from './home/PhoneMockups';
 
 /**
@@ -343,7 +344,7 @@ function ContactSection({ picked, setPicked, sent, setSent }) {
     <section id="contact" style={{ background: 'var(--bone-warm)', padding: 'clamp(64px, 8vw, 96px) 0' }}>
       <div style={{ ...wrap, display: 'flex', flexWrap: 'wrap', gap: 56, alignItems: 'flex-start' }}>
         <div style={{ flex: '1 1 360px', minWidth: 0 }}>
-          <Eyebrow number="03">{contact.eyebrow}</Eyebrow>
+          <Eyebrow number="04">{contact.eyebrow}</Eyebrow>
           <h2
             style={{
               fontFamily: 'var(--font-display)',
@@ -447,6 +448,7 @@ export default function HomePage() {
       <Hero pickApp={pick('app')} />
       <AppSection />
       <AdvisorySection pickAdvisory={pick('advisory')} />
+      <GrowingTogether number="03" />
       <ContactSection picked={picked} setPicked={setPicked} sent={sent} setSent={setSent} />
     </PageShell>
   );
